@@ -3,7 +3,7 @@ plugins {
     // Apply the Shadow plugin for creating fat JARs
     id("com.gradleup.shadow") version "8.3.0"
     // Apply the Run-Paper plugin for running Paper Minecraft servers
-    id("xyz.jpenilla.run-paper") version "2.3.1"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
 val javaVersion: String by project
