@@ -1,1 +1,1 @@
-rootProject.name = "OpenKits"
+rootProject.name = "yggraKits"
