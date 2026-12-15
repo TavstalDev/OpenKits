@@ -1,7 +1,7 @@
 # yggraKits
 
 ![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/yggraKits?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraKits/ghrelease.yml?branch=stable&label=build&style=plastic-square)
+![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraKits/release.yml?branch=stable&label=build&style=plastic-square)
 ![License](https://img.shields.io/github/license/TavstalDev/yggraKits?style=plastic-square)
 ![Downloads](https://img.shields.io/github/downloads/TavstalDev/yggraKits/total?style=plastic-square)
 ![Issues](https://img.shields.io/github/issues/TavstalDev/yggraKits?style=plastic-square)
