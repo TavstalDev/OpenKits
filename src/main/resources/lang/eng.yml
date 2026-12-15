@@ -24,7 +24,7 @@ commands:
     free: "&aFree"
   help:
     desc: "Shows info about the commands."
-    title: "&8&m        &r &bRebus &7Help &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
+    title: "&8&m        &r &bYggraKits &7Help &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
     info: |-
       &r
       &r  &c&l[]&r &8- &7Required,   &e&l<>&r &8- &7Optional
@@ -38,10 +38,10 @@ commands:
   version:
     desc: "Shows the plugin version."
     header: "&8&m                                                "
-    current: "%prefix% &aYou're using Rebus version '&3%version%&a' made by &3Tavstal&e."
+    current: "%prefix% &aYou're using YggraKits version '&3%version%&a' made by &3Tavstal&e."
     bottom: "&8&m                                                "
-    up-to-date: "%prefix% &aRebus is up to date."
-    outdated: "%prefix% &aRebus is outdated. Download it here: &e%link%"
+    up-to-date: "%prefix% &aYggraKits is up to date."
+    outdated: "%prefix% &aYggraKits is outdated. Download it here: &e%link%"
   reload:
     desc: "Reloads the plugin config and messages."
     done: "%prefix% &aPlugin reloaded."
@@ -61,7 +61,7 @@ commands:
   info:
     syntax: " [kit_name]"
     desc: "Shows information about the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits info [kit]"
+    usage: "%prefix% &cUsage: &e/kit info [kit]"
     title: "&e=== &aKit Info &e=== &a%kit% &e==="
     enabled: "&eEnabled: &3%enabled%"
     price: "&ePrice: &3%price% &e%currency_plural%"
@@ -80,18 +80,18 @@ commands:
   give:
     syntax: " [player_name] [kit_name]"
     desc: "Gives the kit to the player."
-    usage: "%prefix% &cUsage: &e/yggrakits give [kit] [player]"
+    usage: "%prefix% &cUsage: &e/kit give [kit] [player]"
     success: "%prefix% &aYou have given the '&e%kit%&a' kit to the '&e%player%&a' player."
   create:
     syntax: " [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
     desc: "Creates a new kit."
-    usage: "%prefix% &cUsage: &e/yggrakits create [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
+    usage: "%prefix% &cUsage: &e/kit create [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
     success: "%prefix% &aYou have created the '&e%kit%&a' kit."
     already-exists: "%prefix% &cThe '&e%kit%&c' kit already exists."
   delete:
     syntax: " [kit_name]"
     desc: "Deletes the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits delete [kit]"
+    usage: "%prefix% &cUsage: &e/kit delete [kit]"
     success: "%prefix% &aYou have deleted the '&e%kit%&a' kit."
   edit:
     syntax: " [kit_name]"
@@ -102,37 +102,37 @@ commands:
   set-price:
     syntax: " [kit_name] [price]"
     desc: "Sets the price of the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits setprice [kit] [price]"
+    usage: "%prefix% &cUsage: &e/kit setprice [kit] [price]"
     success: "%prefix% &aYou have set the price of the '&e%kit%&a' kit to &e%price%&a %currency_plural%."
   set-cooldown:
     syntax: " [kit_name] [cooldown]"
     desc: "Sets the cooldown of the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits setcooldown [kit] [cooldown]"
+    usage: "%prefix% &cUsage: &e/kit setcooldown [kit] [cooldown]"
     success: "%prefix% &aYou have set the cooldown of the '&e%kit%&a' kit to &e%cooldown%&a seconds."
   set-permission:
     syntax: " [kit_name] [permission] [is_permission_required]"
     desc: "Sets the permission of the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits setpermission [kit] [permission] <is_permission_required>"
+    usage: "%prefix% &cUsage: &e/kit setpermission [kit] [permission] <is_permission_required>"
     success: "%prefix% &aYou have set the permission of the '&e%kit%&a' kit to &e%permission%&a."
   set-one-time:
     syntax: " [kit_name] [is_onetime]"
     desc: "Sets the kit can be called only once."
-    usage: "%prefix% &cUsage: &e/yggrakits setonetime [kit] [is_onetime]"
+    usage: "%prefix% &cUsage: &e/kit setonetime [kit] [is_onetime]"
     success: "%prefix %aYou have set the '&e%kit%&a' kit to be called only once to &e%onetime%&a."
   set-enabled:
     syntax: " [kit_name] [is_enabled]"
     desc: "Sets the kit is enabled."
-    usage: "%prefix% &cUsage: &e/yggrakits setenabled [kit] [is_enabled]"
+    usage: "%prefix% &cUsage: &e/kit setenabled [kit] [is_enabled]"
     success: "%prefix% &aYou have set the '&e%kit%&a' kit to be enabled to &e%enabled%&a."
   set-name:
     syntax: " [kit_name] [new_name]"
     desc: "Sets the name of the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits setname [kit] [new_name]"
+    usage: "%prefix% &cUsage: &e/kit setname [kit] [new_name]"
     success: "%prefix% &aYou have set the name of the '&e%kit%&a' kit to '&e%new_name%&a'."
   set-icon:
     syntax: " [kit_name] [item]"
     desc: "Sets the icon of the kit."
-    usage: "%prefix% &cUsage: &e/yggrakits seticon [kit] [item]"
+    usage: "%prefix% &cUsage: &e/kit seticon [kit] [item]"
     success: "%prefix% &aYou have set the icon of the '&e%kit%&a' kit to '&e%icon%&a'."
   kits:
     desc: "Shows the list of available kits."
@@ -179,4 +179,4 @@ time:
   years: "%value% years"
 
 # DO NOT TOUCH THIS. This helps to handle config related changes after updates.
-file-version: 2
+file-version: 3
