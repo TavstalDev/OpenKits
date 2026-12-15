@@ -1,0 +1,182 @@
+general:
+  currency: "$"
+  error:
+    no-permission: "%prefix% &cNincs jogod ehhez."
+    not-enough-money: "%prefix% &cNincs elég pénzed. Egyenleg: &e%currency%%balance%"
+    player-not-found: "%prefix% &cA játékos nem található."
+    kit-not-found: "%prefix% &cNem sikerült megszerezni a(z) '&e%kit%&c' csomagot."
+    kit-no-permission: "%prefix% &cNincs jogod a(z) '&e%kit%&c' csomag megszerzéséhez."
+
+commands:
+  error:
+    console-caller: "%prefix% &cCsak játékosok használhatják ezt a parancsot."
+    unknown: "%prefix% &cIsmeretlen hiba történt. Kérlek, jelentsd!"
+    invalid-arguments: "%prefix% &cÉrvénytelen argumentumok."
+    invalid-page: "%prefix% &cÉrvénytelen oldalszám."
+    invalid-price: "%prefix% &cÉrvénytelen ár."
+    invalid-cooldown: "%prefix% &cÉrvénytelen várakozási idő."
+    invalid-boolean: "%prefix% &cÉrvénytelen logikai érték. Használj 'true' (y) vagy 'false' (n) értéket."
+    invalid-material: "%prefix% &cÉrvénytelen anyagnév."
+  common:
+    yes-txt: "&aIgen"
+    no-txt: "&cNem"
+    none: "&cNincs"
+    free: "&aIngyenes"
+  help:
+    desc: "Megjeleníti a parancsokkal kapcsolatos információkat."
+    title: "&8&m        &r &bYggraKits &7Segítség &8&m    &r &7Oldal &3%current_page%&7/&3%max_page% &8&m        &r"
+    info: |-
+      &r
+      &r  &c&l[]&r &8- &7Kötelező,   &e&l<>&r &8- &7Opcionális
+      &r
+    line: "&r  &b/%command% %subcommand%&3%syntax% &8- &7%description%"
+    bottom: |-
+      &r
+      &8&m                       &r %previous_btn%&3%current_page%&7/&3%max_page%%next_btn% &8&m                       &r
+    previous-button: "&b<< "
+    next-button: " &b>>"
+  version:
+    desc: "Megjeleníti a plugin verzióját."
+    header: "&8&m                                                "
+    current: "%prefix% &aA YggraKits '&3%version%&a' verzióját használod, készítette: &3Tavstal&e."
+    bottom: "&8&m                                                "
+    up-to-date: "%prefix% &aA YggraKits naprakész."
+    outdated: "%prefix% &aA YggraKits elavult. Itt töltheted le: &e%link%"
+  reload:
+    desc: "Újratölti a plugin beállításait és üzeneteit."
+    done: "%prefix% &aA plugin újratöltve."
+  list:
+    syntax: " <page>"
+    desc: "Megjeleníti az elérhető csomagok listáját."
+    title: "&8&m        &r &bCsomag &7lista &8&m    &r &7Oldal &3%current_page%&7/&3%max_page% &8&m        &r"
+    line: "&r  &3%kit% &8| %info_button% %get_button%"
+    info-button: "&8[&2Info&8]"
+    get-button: "&8[&bMegszerez&8]"
+    bottom: |-
+      &r
+      &8&m                       &r %previous_btn%&3%current_page%&7/&3%max_page%%next_btn% &8&m                       &r
+    previous-button: "&b<< "
+    next-button: " &b>>"
+    none: "%prefix% &cNincsenek elérhető csomagok."
+  info:
+    syntax: " [kit_name]"
+    desc: "Megjeleníti a csomag információit."
+    usage: "%prefix% &cHasználat: &e/kit info [kit]"
+    title: "&e=== &aCsomaginformáció &e=== &a%kit% &e==="
+    enabled: "&eEngedélyezve: &3%enabled%"
+    price: "&eÁr: &3%price% &e%currency_plural%"
+    cooldown: "&eVárakozási idő: &3%cooldown%"
+    permission: "&eJogosultság: &3%permission%, Kötelező?: %required%"
+    one-time: "&eEgyszeri használat: &3%onetime%"
+  get:
+    syntax: " [kit_name]"
+    desc: "Megszerezi a csomagot."
+    cooldown: "%prefix% &cVárnod kell &e%time%&c, mielőtt újra megszerezheted a(z) '&e%kit%&c' csomagot."
+    one-time: "%prefix% &cA(z) '&e%kit%&c' csomagot csak egyszer lehet megszerezni."
+    no-money: "%prefix% &cNincs elég pénzed a(z) '&e%kit%&c' csomag megszerzéséhez."
+    success: "%prefix% &aMegkaptad a(z) '&e%kit%&a' csomagot."
+    purchase: "%prefix% &aMegvásároltad a(z) '&e%kit%&a' csomagot &e%price%&a %currency_plural% árért."
+    disabled: "%prefix% &cA(z) '&e%kit%&c' csomag le van tiltva."
+  give:
+    syntax: " [player_name] [kit_name]"
+    desc: "Odaadja a csomagot a játékosnak."
+    usage: "%prefix% &cHasználat: &e/kit give [kit] [player]"
+    success: "%prefix% &aOdaadtad a(z) '&e%kit%&a' csomagot a(z) '&e%player%&a' játékosnak."
+  create:
+    syntax: " [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
+    desc: "Létrehoz egy új csomagot."
+    usage: "%prefix% &cHasználat: &e/kit create [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
+    success: "%prefix% &aLétrehoztad a(z) '&e%kit%&a' csomagot."
+    already-exists: "%prefix% &cA(z) '&e%kit%&c' csomag már létezik."
+  delete:
+    syntax: " [kit_name]"
+    desc: "Törli a csomagot."
+    usage: "%prefix% &cHasználat: &e/kit delete [kit]"
+    success: "%prefix% &aTörölted a(z) '&e%kit%&a' csomagot."
+  edit:
+    syntax: " [kit_name]"
+    desc: "Módosítja a csomag tartalmát."
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag frissítve."
+  gui:
+    desc: "Megnyitja a csomagok GUI-ját."
+  set-price:
+    syntax: " [kit_name] [price]"
+    desc: "Beállítja a csomag árát."
+    usage: "%prefix% &cHasználat: &e/kit setprice [kit] [price]"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag árát &e%price%&a %currency_plural% értékre állítottad."
+  set-cooldown:
+    syntax: " [kit_name] [cooldown]"
+    desc: "Beállítja a csomag várakozási idejét."
+    usage: "%prefix% &cHasználat: &e/kit setcooldown [kit] [cooldown]"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag várakozási idejét &e%cooldown%&a másodpercre állítottad."
+  set-permission:
+    syntax: " [kit_name] [permission] [is_permission_required]"
+    desc: "Beállítja a csomag jogosultságát."
+    usage: "%prefix% &cHasználat: &e/kit setpermission [kit] [permission] <is_permission_required>"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag jogosultságát &e%permission%&a értékre állítottad."
+  set-one-time:
+    syntax: " [kit_name] [is_onetime]"
+    desc: "Beállítja, hogy a csomag csak egyszer legyen igényelhető."
+    usage: "%prefix% &cHasználat: &e/kit setonetime [kit] [is_onetime]"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag egyszeri igényelhetőségét &e%onetime%&a értékre állítottad."
+  set-enabled:
+    syntax: " [kit_name] [is_enabled]"
+    desc: "Beállítja, hogy a csomag engedélyezve van-e."
+    usage: "%prefix% &cHasználat: &e/kit setenabled [kit] [is_enabled]"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag engedélyezettségét &e%enabled%&a értékre állítottad."
+  set-name:
+    syntax: " [kit_name] [new_name]"
+    desc: "Beállítja a csomag nevét."
+    usage: "%prefix% &cHasználat: &e/kit setname [kit] [new_name]"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag nevét '&e%new_name%&a' értékre állítottad."
+  set-icon:
+    syntax: " [kit_name] [item]"
+    desc: "Beállítja a csomag ikonját."
+    usage: "%prefix% &cHasználat: &e/kit seticon [kit] [item]"
+    success: "%prefix% &aA(z) '&e%kit%&a' csomag ikonját '&e%icon%&a' értékre állítottad."
+  kits:
+    desc: "Megjeleníti az elérhető csomagok listáját."
+    format: "&6Csomagok(&e%count%&6) &8» &7%kits%"
+    separator: "&8, "
+    free: "&7%kit%"
+    paid: "&3%kit% &7(%currency%%price%)"
+    cooldown: "&7&m%kit%&r &7(%cooldown%)"
+    unavailable: "&c&m%kit%"
+
+gui:
+  common:
+    close: "&cBezárás"
+    back: "&cVissza"
+    previous-page: "&7Előző oldal"
+    current-page: "&7Oldal: &f%page%"
+    next-page: "&7Következő oldal"
+    cancel: "&cMégse"
+    confirm: "&aMegerősítés"
+  preview:
+    title: "&4> &1%kit% Előnézet"
+  kits:
+    title: "&4> &1Csomagok"
+    name: "&c> &e%kit%"
+    lore:
+      - "&7Engedélyezve: &f%enabled%"
+      - "&7Ár: &f%currency%%price%"
+      - "&7Várakozási idő: &f%cooldown%"
+      - "&7Egyszeri használat: &f%onetime%"
+      - ""
+      - "&7Igényelhető? &8| %canget%"
+      - ""
+      - "&c> &eBal kattintás a megvásárláshoz."
+      - "&c> &eJobb kattintás az előnézethez."
+    enchant: " &2%name%  &e> &a%level%"
+
+time:
+  seconds: "%value% másodperc"
+  minutes: "%value% perc"
+  hours: "%value% óra"
+  days: "%value% nap"
+  weeks: "%value% hét"
+  months: "%value% hónap"
+  years: "%value% év"
+
+# DO NOT TOUCH THIS. This helps to handle config related changes after updates.
+file-version: 3
