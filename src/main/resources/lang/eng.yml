@@ -1,163 +1,182 @@
-General:
-  CurrencySingular: "Coin" # Fallback if the plugin can't get the currency from vault.
-  CurrencyPlural: "Coins" # Fallback if the plugin can't get the currency from vault.
-  NoPermission: "%prefix% &cYou have no permission to do that."
-  PlayerNotFound: "%prefix% &cFailed to get the '&e%player%&c' player."
-  KitNotFound: "%prefix% &cFailed to get the '&e%kit%&c' kit."
-  NoKitPermission: "%prefix% &cYou have no permission for the '&e%kit%&c' kit."
-Commands:
-  ConsoleCaller: "%prefix% &cYou must be a player to use this command."
-  UnknownError: "%prefix% &cUnknown error happened. Please report it."
-  Common:
-    YesText: "&aYes"
-    NoText: "&cNo"
-    None: "&cNone"
-    Free: "&aFree"
-    InvalidPage: "%prefix% &cInvalid page number."
-    InvalidPrice: "%prefix% &cInvalid price number."
-    InvalidCooldown: "%prefix% &cInvalid cooldown number."
-    InvalidBoolean: "%prefix% &cInvalid boolean value. Use 'true' (y) or 'false' (n)."
-    InvalidMaterial: "%prefix% &cInvalid material name."
-  Help:
-    Desc: "Shows information about the commands."
-    Title: "&8&m        &r &bOpen&3Kits &7Help &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
-    Info: |-
+general:
+  currency: "$"
+  error:
+    no-permission: "%prefix% &cYou don't have permission for this."
+    not-enough-money: "%prefix% &cYou don't have enough money. Balance: &e%currency%%balance%"
+    player-not-found: "%prefix% &cPlayer not found."
+    kit-not-found: "%prefix% &cFailed to get the '&e%kit%&c' kit."
+    kit-no-permission: "%prefix% &cYou have no permission to get the '&e%kit%&c' kit."
+
+commands:
+  error:
+    console-caller: "%prefix% &cOnly players can use this command."
+    unknown: "%prefix% &cAn unknown error occurred. Please report it!"
+    invalid-arguments: "%prefix% &cInvalid arguments."
+    invalid-page: "%prefix% &cInvalid page number."
+    invalid-price: "%prefix% &cInvalid price number."
+    invalid-cooldown: "%prefix% &cInvalid cooldown number."
+    invalid-boolean: "%prefix% &cInvalid boolean value. Use 'true' (y) or 'false' (n)."
+    invalid-material: "%prefix% &cInvalid material name."
+  common:
+    yes-txt: "&aYes"
+    no-txt: "&cNo"
+    none: "&cNone"
+    free: "&aFree"
+  help:
+    desc: "Shows info about the commands."
+    title: "&8&m        &r &bRebus &7Help &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
+    info: |-
       &r
       &r  &c&l[]&r &8- &7Required,   &e&l<>&r &8- &7Optional
       &r
-    Line: "&r  &b/%command% %subcommand%&3%syntax% &8- &7%description%"
-    Bottom: |-
+    line: "&r  &b/%command% %subcommand%&3%syntax% &8- &7%description%"
+    bottom: |-
       &r
       &8&m                       &r %previous_btn%&3%current_page%&7/&3%max_page%%next_btn% &8&m                       &r
-    PrevBtn: "&b<< "
-    NextBtn: " &b>>"
-  Version:
-    Desc: "Shows the plugin version."
-    Current: "%prefix% &aYou are using the '&3%version%&a' version of OpenKits."
-    UpToDate: "%prefix% &aOpenKits is up to date."
-    Outdated: "%prefix% &cOpenKits is outdated. You can download it here: &e%link%"
-  Reload:
-    Desc: "Reloads the plugin config and its messages."
-    Done: "%prefix% &aThe plugin has been reloaded."
-  List:
-    Syntax: " <page>"
-    Desc: "Shows the list of available kits."
-    Title: "&8&m        &r &bKit &7List &8&m    &r &7Oldal &3%current_page%&7/&3%max_page% &8&m        &r"
-    Line: "&r  &3%kit% &8| %info_button% %get_button%"
-    InfoBtn: "&8[&2Info&8]"
-    GetBtn: "&8[&bGet&8]"
-    Bottom: |-
+    previous-button: "&b<< "
+    next-button: " &b>>"
+  version:
+    desc: "Shows the plugin version."
+    header: "&8&m                                                "
+    current: "%prefix% &aYou're using Rebus version '&3%version%&a' made by &3Tavstal&e."
+    bottom: "&8&m                                                "
+    up-to-date: "%prefix% &aRebus is up to date."
+    outdated: "%prefix% &aRebus is outdated. Download it here: &e%link%"
+  reload:
+    desc: "Reloads the plugin config and messages."
+    done: "%prefix% &aPlugin reloaded."
+  list:
+    syntax: " <page>"
+    desc: "Shows the list of available kits."
+    title: "&8&m        &r &bKit &7List &8&m    &r &7Page &3%current_page%&7/&3%max_page% &8&m        &r"
+    line: "&r  &3%kit% &8| %info_button% %get_button%"
+    info-button: "&8[&2Info&8]"
+    get-button: "&8[&bGet&8]"
+    bottom: |-
       &r
       &8&m                       &r %previous_btn%&3%current_page%&7/&3%max_page%%next_btn% &8&m                       &r
-    PrevBtn: "&b<< "
-    NextBtn: " &b>>"
-    None: "%prefix% &cThere are no kits available."
-  Info:
-    Syntax: " [kit_name]"
-    Desc: "Shows information about the kit."
-    Usage: "%prefix% &cUsage: &e/openkits info [kit]"
-    Title: "&e=== &aKit Info &e=== &a%kit% &e==="
-    Enabled: "&eEnabled: &3%enabled%"
-    Price: "&ePrice: &3%price% &e%currency_plural%"
-    Cooldown: "&eCooldown: &3%cooldown%"
-    Permission: "&ePermission: &3%permission%, Required?: %required%"
-    OneTime: "&eOn Time: &3%onetime%"
-  Get:
-    Syntax: " [kit_name]"
-    Desc: "Gets the kit."
-    Cooldown: "%prefix% &cYou have to wait &e%time%&c to get the '&e%kit%&c' kit again."
-    OneTime: "%prefix% &cYou can only get the '&e%kit%&c' kit once."
-    NoMoney: "%prefix% &cYou don't have enough money to get the '&e%kit%&c' kit."
-    Success: "%prefix% &aYou have received the '&e%kit%&a' kit."
-    Purchase: "%prefix% &aYou have purchased the '&e%kit%&a' kit for &e%price%&a %currency_plural%."
-    Disabled: "%prefix% &cThe '&e%kit%&c' kit is disabled."
-  Give:
-    Syntax: " [player_name] [kit_name]"
-    Desc: "Gives the kit to the player."
-    Usage: "%prefix% &cUsage: &e/openkits give [kit] [player]"
-    Success: "%prefix% &aYou have given the '&e%kit%&a' kit to the '&e%player%&a' player."
-  Create:
-    Syntax: " [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
-    Desc: "Creates a new kit."
-    Usage: "%prefix% &cUsage: &e/openkits create [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
-    Success: "%prefix% &aYou have created the '&e%kit%&a' kit."
-    KitAlreadyExists: "%prefix% &cThe '&e%kit%&c' kit already exists."
-  Delete:
-    Syntax: " [kit_name]"
-    Desc: "Deletes the kit."
-    Usage: "%prefix% &cUsage: &e/openkits delete [kit]"
-    Success: "%prefix% &aYou have deleted the '&e%kit%&a' kit."
-  Edit:
-    Syntax: " [kit_name]"
-    Desc: "Edits the kit."
-    Success: "%prefix% &aThe '&e%kit%&a' has been updated."
-  Gui:
-    Desc: "Opens the kit GUI."
-  SetPrice:
-    Syntax: " [kit_name] [price]"
-    Desc: "Sets the price of the kit."
-    Usage: "%prefix% &cUsage: &e/openkits setprice [kit] [price]"
-    Success: "%prefix% &aYou have set the price of the '&e%kit%&a' kit to &e%price%&a %currency_plural%."
-  SetCooldown:
-    Syntax: " [kit_name] [cooldown]"
-    Desc: "Sets the cooldown of the kit."
-    Usage: "%prefix% &cUsage: &e/openkits setcooldown [kit] [cooldown]"
-    Success: "%prefix% &aYou have set the cooldown of the '&e%kit%&a' kit to &e%cooldown%&a seconds."
-  SetPermission:
-    Syntax: " [kit_name] [permission] [is_permission_required]"
-    Desc: "Sets the permission of the kit."
-    Usage: "%prefix% &cUsage: &e/openkits setpermission [kit] [permission] <is_permission_required>"
-    Success: "%prefix% &aYou have set the permission of the '&e%kit%&a' kit to &e%permission%&a."
-  SetOneTime:
-    Syntax: " [kit_name] [is_onetime]"
-    Desc: "Sets the kit can be called only once."
-    Usage: "%prefix% &cUsage: &e/openkits setonetime [kit] [is_onetime]"
-    Success: "%prefix %aYou have set the '&e%kit%&a' kit to be called only once to &e%onetime%&a."
-  SetEnabled:
-    Syntax: " [kit_name] [is_enabled]"
-    Desc: "Sets the kit is enabled."
-    Usage: "%prefix% &cUsage: &e/openkits setenabled [kit] [is_enabled]"
-    Success: "%prefix% &aYou have set the '&e%kit%&a' kit to be enabled to &e%enabled%&a."
-  SetName:
-    Syntax: " [kit_name] [new_name]"
-    Desc: "Sets the name of the kit."
-    Usage: "%prefix% &cUsage: &e/openkits setname [kit] [new_name]"
-    Success: "%prefix% &aYou have set the name of the '&e%kit%&a' kit to '&e%new_name%&a'."
-  SetIcon:
-    Syntax: " [kit_name] [item]"
-    Desc: "Sets the icon of the kit."
-    Usage: "%prefix% &cUsage: &e/openkits seticon [kit] [item]"
-    Success: "%prefix% &aYou have set the icon of the '&e%kit%&a' kit to '&e%icon%&a'."
-  Kits:
-    Desc: "Shows the list of available kits."
-    Format: "&6Kits(&e%count%&6) &8» &7%kits%"
-    Separator: "&8, "
-    Free: "&7%kit%"
-    Paid: "&3%kit% &7(%price%)"
-    CooldownKit: "&7&m%kit%&r &7(%cooldown%)"
-    UnavailableKit: "&c&m%kit%"
-GUI:
-  KitsTitle: "&4> &1Kits"
-  KitPreviewTitle: "&4> &1%kit% Preview"
-  Cancel: "&cCancel"
-  Confirm: "&aConfirm"
-  Close: "&cClose"
-  Back: "&cBack"
-  PreviousPage: "&7Previous Page"
-  NextPage: "&7Next Page"
-  Page: "&7Page: &f%page%"
-  KitName: "&c> &e%kit%"
-  KitLore:
-    - "&7Enabled: &f%enabled%"
-    - "&7Price: &f%price% &7%currency_plural%"
-    - "&7Cooldown: &f%cooldown%"
-    - "&7Is One Time: &f%onetime%"
-    - ""
-    - "&7Can I get? &8| %canget%"
-    - ""
-    - "&c> &eLeft-click to buy."
-    - "&c> &eRight-click to preview."
-  Enchant: " &2%name%  &e> &a%level%"
+    previous-button: "&b<< "
+    next-button: " &b>>"
+    none: "%prefix% &cThere are no kits available."
+  info:
+    syntax: " [kit_name]"
+    desc: "Shows information about the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits info [kit]"
+    title: "&e=== &aKit Info &e=== &a%kit% &e==="
+    enabled: "&eEnabled: &3%enabled%"
+    price: "&ePrice: &3%price% &e%currency_plural%"
+    cooldown: "&eCooldown: &3%cooldown%"
+    permission: "&ePermission: &3%permission%, Required?: %required%"
+    one-time: "&eOn Time: &3%onetime%"
+  get:
+    syntax: " [kit_name]"
+    desc: "Gets the kit."
+    cooldown: "%prefix% &cYou have to wait &e%time%&c to get the '&e%kit%&c' kit again."
+    one-time: "%prefix% &cYou can only get the '&e%kit%&c' kit once."
+    no-money: "%prefix% &cYou don't have enough money to get the '&e%kit%&c' kit."
+    success: "%prefix% &aYou have received the '&e%kit%&a' kit."
+    purchase: "%prefix% &aYou have purchased the '&e%kit%&a' kit for &e%price%&a %currency_plural%."
+    disabled: "%prefix% &cThe '&e%kit%&c' kit is disabled."
+  give:
+    syntax: " [player_name] [kit_name]"
+    desc: "Gives the kit to the player."
+    usage: "%prefix% &cUsage: &e/yggrakits give [kit] [player]"
+    success: "%prefix% &aYou have given the '&e%kit%&a' kit to the '&e%player%&a' player."
+  create:
+    syntax: " [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
+    desc: "Creates a new kit."
+    usage: "%prefix% &cUsage: &e/yggrakits create [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>"
+    success: "%prefix% &aYou have created the '&e%kit%&a' kit."
+    already-exists: "%prefix% &cThe '&e%kit%&c' kit already exists."
+  delete:
+    syntax: " [kit_name]"
+    desc: "Deletes the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits delete [kit]"
+    success: "%prefix% &aYou have deleted the '&e%kit%&a' kit."
+  edit:
+    syntax: " [kit_name]"
+    desc: "Edits the kit."
+    success: "%prefix% &aThe '&e%kit%&a' has been updated."
+  gui:
+    desc: "Opens the kit GUI."
+  set-price:
+    syntax: " [kit_name] [price]"
+    desc: "Sets the price of the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits setprice [kit] [price]"
+    success: "%prefix% &aYou have set the price of the '&e%kit%&a' kit to &e%price%&a %currency_plural%."
+  set-cooldown:
+    syntax: " [kit_name] [cooldown]"
+    desc: "Sets the cooldown of the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits setcooldown [kit] [cooldown]"
+    success: "%prefix% &aYou have set the cooldown of the '&e%kit%&a' kit to &e%cooldown%&a seconds."
+  set-permission:
+    syntax: " [kit_name] [permission] [is_permission_required]"
+    desc: "Sets the permission of the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits setpermission [kit] [permission] <is_permission_required>"
+    success: "%prefix% &aYou have set the permission of the '&e%kit%&a' kit to &e%permission%&a."
+  set-one-time:
+    syntax: " [kit_name] [is_onetime]"
+    desc: "Sets the kit can be called only once."
+    usage: "%prefix% &cUsage: &e/yggrakits setonetime [kit] [is_onetime]"
+    success: "%prefix %aYou have set the '&e%kit%&a' kit to be called only once to &e%onetime%&a."
+  set-enabled:
+    syntax: " [kit_name] [is_enabled]"
+    desc: "Sets the kit is enabled."
+    usage: "%prefix% &cUsage: &e/yggrakits setenabled [kit] [is_enabled]"
+    success: "%prefix% &aYou have set the '&e%kit%&a' kit to be enabled to &e%enabled%&a."
+  set-name:
+    syntax: " [kit_name] [new_name]"
+    desc: "Sets the name of the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits setname [kit] [new_name]"
+    success: "%prefix% &aYou have set the name of the '&e%kit%&a' kit to '&e%new_name%&a'."
+  set-icon:
+    syntax: " [kit_name] [item]"
+    desc: "Sets the icon of the kit."
+    usage: "%prefix% &cUsage: &e/yggrakits seticon [kit] [item]"
+    success: "%prefix% &aYou have set the icon of the '&e%kit%&a' kit to '&e%icon%&a'."
+  kits:
+    desc: "Shows the list of available kits."
+    format: "&6Kits(&e%count%&6) &8» &7%kits%"
+    separator: "&8, "
+    free: "&7%kit%"
+    paid: "&3%kit% &7(%currency%%price%)"
+    cooldown: "&7&m%kit%&r &7(%cooldown%)"
+    unavailable: "&c&m%kit%"
+
+gui:
+  common:
+    close: "&cClose"
+    back: "&cBack"
+    previous-page: "&7Previous Page"
+    current-page: "&7Page: &f%page%"
+    next-page: "&7Next Page"
+    cancel: "&cCancel"
+    confirm: "&aConfirm"
+  preview:
+    title: "&4> &1%kit% Preview"
+  kits:
+    title: "&4> &1Kits"
+    name: "&c> &e%kit%"
+    lore:
+      - "&7Enabled: &f%enabled%"
+      - "&7Price: &f%currency%%price%"
+      - "&7Cooldown: &f%cooldown%"
+      - "&7Is One Time: &f%onetime%"
+      - ""
+      - "&7Can I get? &8| %canget%"
+      - ""
+      - "&c> &eLeft-click to buy."
+      - "&c> &eRight-click to preview."
+    enchant: " &2%name%  &e> &a%level%"
+
+time:
+  seconds: "%value% seconds"
+  minutes: "%value% minutes"
+  hours: "%value% hours"
+  days: "%value% days"
+  weeks: "%value% weeks"
+  months: "%value% months"
+  years: "%value% years"
 
 # DO NOT TOUCH THIS. This helps to handle config related changes after updates.
-FileVersion: 1
+file-version: 2
