@@ -22,9 +22,13 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
+/**
+ * GUI that previews the contents of a selected kit.
+ */
 @Slf4j
 public class PreviewGUI extends GuiBase {
-    public static String ID = "kitspreview";
+    /** Menu identifier used when registering and opening this GUI. */
+    public static final String ID = "kitspreview";
     private final ITranslationService translator;
     private final IItemStackAccessor itemStackAccessor;
     private final IGuiService gui;
@@ -32,6 +36,14 @@ public class PreviewGUI extends GuiBase {
     private static final HashMap<UUID, Kit> playerKits = new HashMap<>();
     private static final HashMap<UUID, Integer> playerPages = new HashMap<>();
 
+    /**
+     * Creates the kit preview GUI.
+     *
+     * @param plugin            the plugin instance
+     * @param translator        translation service used for localized GUI text
+     * @param itemStackAccessor item stack accessor used to modify GUI item meta
+     * @param guiService        GUI service used to open, close, and refresh menus
+     */
     public PreviewGUI(KitsPlugin plugin, ITranslationService translator, IItemStackAccessor itemStackAccessor,
                       IGuiService guiService) {
         super(ID, plugin, "preview.yml",
@@ -72,6 +84,9 @@ public class PreviewGUI extends GuiBase {
         this.gui = guiService;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void refresh(@NotNull Player player, @NotNull BaseGui menu) {
         UUID playerId = player.getUniqueId();
@@ -119,6 +134,9 @@ public class PreviewGUI extends GuiBase {
         menu.update();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void executeCommand(Player player, String action, InventoryClickEvent event) {
         UUID playerId = player.getUniqueId();
@@ -164,6 +182,9 @@ public class PreviewGUI extends GuiBase {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onOpen(@NotNull Player player, Object... args) {
         if (args.length == 0)
@@ -189,6 +210,9 @@ public class PreviewGUI extends GuiBase {
         refresh(player, menu);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onClose(@NotNull Player player) {
         playerPages.remove(player.getUniqueId());

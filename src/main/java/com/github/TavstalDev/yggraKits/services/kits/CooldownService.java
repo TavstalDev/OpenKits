@@ -10,10 +10,19 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Default {@link ICooldownService} implementation backed by {@link IKitsDatabase}.
+ */
 public class CooldownService implements ICooldownService {
     private final YggraLogger logger;
     private final IKitsDatabase database;
 
+    /**
+     * Creates a new cooldown service.
+     *
+     * @param plugin   the plugin instance
+     * @param database the database used for cooldown persistence
+     */
     public CooldownService(KitsPlugin plugin, IKitsDatabase database) {
         this.logger = plugin.logger().withModule(CooldownService.class);
         this.database = database;

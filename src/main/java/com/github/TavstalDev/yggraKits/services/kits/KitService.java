@@ -10,11 +10,19 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.UUID;
 
-/** {@inheritDoc} */
+/**
+ * Default {@link IKitService} implementation backed by {@link IKitsDatabase}.
+ */
 public class KitService implements IKitService {
     private final YggraLogger logger;
     private final IKitsDatabase database;
 
+    /**
+     * Creates a new kit service.
+     *
+     * @param plugin   the plugin instance
+     * @param database the database used for kit persistence
+     */
     public KitService(KitsPlugin plugin, IKitsDatabase database) {
         this.logger = plugin.logger().withModule(KitService.class);
         this.database = database;

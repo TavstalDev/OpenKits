@@ -7,10 +7,20 @@ import org.bukkit.entity.Player;
 import java.util.UUID;
 
 /**
- * Utility class for time-related operations.
+ * Utility methods for formatting time durations.
  */
-public final class TimeUtil
-{
+public final class TimeUtil {
+
+    private TimeUtil() {
+        // Utility class
+    }
+
+    /**
+     * Formats a duration (in seconds) as {@code DD:HH:MM:SS}-style clock text.
+     *
+     * @param seconds the duration in seconds
+     * @return the formatted duration string
+     */
     public static String formatDuration(long seconds) {
         long days = seconds / 86400; // Calculate the number of days
         long hours = (seconds % 86400) / 3600; // Calculate the number of hours
@@ -47,14 +57,15 @@ public final class TimeUtil
 
     /**
      * Formats a duration (in seconds) into a localized string representation.
-     * <br>
+     * <p>
      * The formatted string includes days, hours, minutes, and seconds,
      * depending on the duration provided. Each time unit is localized
-     * using the Rebus translation system.
+     * using the provided translation service.
      *
-     * @param player The player for whom the localization is performed.
-     * @param seconds The duration in seconds to be formatted.
-     * @return A localized string representing the formatted duration.
+     * @param translator the translation service used for localized time units
+     * @param player     the player whose locale is used for localization
+     * @param seconds    the duration in seconds to be formatted
+     * @return a localized string representing the formatted duration
      */
     public static String formatDuration(final ITranslationService translator, Player player, long seconds) {
         long days = seconds / 86400; // Calculate the number of days

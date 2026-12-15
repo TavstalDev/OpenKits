@@ -28,8 +28,12 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
+/**
+ * GUI that lists available kits and allows players to claim or preview them.
+ */
 public class KitsGUI extends GuiBase {
-    public static String ID = "kits";
+    /** Menu identifier used when registering and opening this GUI. */
+    public static final String ID = "kits";
     private final ITranslationService translator;
     private final IItemStackAccessor itemStackAccessor;
     private final IGuiService gui;
@@ -39,8 +43,19 @@ public class KitsGUI extends GuiBase {
 
     private static final HashMap<UUID, Integer> playerPages = new HashMap<>();
 
+    /**
+     * Creates the kits list GUI.
+     *
+     * @param plugin            the plugin instance
+     * @param translator        translation service used for localized GUI text
+     * @param itemStackAccessor item stack accessor used to modify GUI item meta
+     * @param guiService        GUI service used to open, close, and refresh menus
+     * @param kitService        service used to load kits
+     * @param cooldownService   service used to load player kit cooldowns
+     * @param scheduler         scheduler used for menu refresh/update tasks
+     */
     public KitsGUI(KitsPlugin plugin, ITranslationService translator, IItemStackAccessor itemStackAccessor,
-                      IGuiService guiService, IKitService kitService, ICooldownService cooldownService,
+                   IGuiService guiService, IKitService kitService, ICooldownService cooldownService,
                    IScheduler scheduler) {
         super(ID, plugin, "kits.yml",
                 "gui.kits.title",
@@ -83,6 +98,9 @@ public class KitsGUI extends GuiBase {
         this.scheduler = scheduler;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void refresh(@NotNull Player player, @NotNull BaseGui menu) {
         UUID playerId = player.getUniqueId();
@@ -195,6 +213,9 @@ public class KitsGUI extends GuiBase {
         });
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void executeCommand(Player player, String action, InventoryClickEvent event) {
         UUID playerId = player.getUniqueId();
@@ -250,6 +271,9 @@ public class KitsGUI extends GuiBase {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onOpen(@NotNull Player player, Object... args) {
         BaseGui menu = gui.getMenu(player, ID);
@@ -260,6 +284,9 @@ public class KitsGUI extends GuiBase {
         refresh(player, menu);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onClose(@NotNull Player player) {
         playerPages.remove(player.getUniqueId());

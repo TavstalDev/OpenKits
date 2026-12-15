@@ -20,6 +20,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
+/**
+ * Handles the {@code /kits} command, which lists available kits in chat.
+ */
 public class CommandKits extends CommandBase {
     private final KitsPlugin plugin;
     private final IChatService chat;
@@ -28,6 +31,12 @@ public class CommandKits extends CommandBase {
     private final ICooldownService cooldownService;
     private final IScheduler scheduler;
 
+    /**
+     * Creates and registers the kits list command handler.
+     *
+     * @param plugin the plugin instance
+     * @throws IllegalAccessException if command registration fails in the base class
+     */
     public CommandKits(KitsPlugin plugin) throws IllegalAccessException {
         super(plugin, "yggrakits", "yggrakits.commands.kits", new ArrayList<>());
         this.plugin = plugin;
@@ -37,7 +46,10 @@ public class CommandKits extends CommandBase {
         this.cooldownService = plugin.getService(ICooldownService.class);
         this.scheduler = plugin.getService(IScheduler.class);
     }
-    
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
         // Handle console sender
@@ -127,6 +139,9 @@ public class CommandKits extends CommandBase {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         return Collections.emptyList();

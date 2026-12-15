@@ -8,9 +8,17 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * {@link IEconomyService} implementation backed by PlayerPoints.
+ */
 public class PlayerPointsService implements IEconomyService {
     private final PlayerPointsAPI api;
 
+    /**
+     * Creates a new PlayerPoints-backed economy service.
+     *
+     * @param plugin the plugin instance used for logging and lifecycle handling
+     */
     public PlayerPointsService(KitsPlugin plugin) {
         YggraLogger logger = plugin.logger().withModule(this.getClass());
         logger.debug("Setting up economy...");

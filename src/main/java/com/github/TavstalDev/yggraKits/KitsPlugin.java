@@ -37,17 +37,28 @@ import com.github.TavstalDev.yggraLib.bukkit.utils.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 
+/**
+ * Main plugin entry point for yggraKits.
+ */
 public class KitsPlugin extends YggraPlugin<KitsPluginConfiguration> {
 
+    /** Global plugin instance. */
     public static KitsPlugin instance;
-    public final static PluginManager pluginManager = Bukkit.getPluginManager();
+    /** Shared Bukkit plugin manager reference. */
+    public static final PluginManager pluginManager = Bukkit.getPluginManager();
     private ITask databaseCleanTask;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String downloadUrl() {
         return "https://api.github.com/repos/TavstalDev/yggraKits/releases/latest";
     }
 
+    /**
+     * Creates the plugin instance and declares bundled libraries.
+     */
     public KitsPlugin() {
         super(27764,
                 new LibraryInfo[]{
@@ -61,6 +72,9 @@ public class KitsPlugin extends YggraPlugin<KitsPluginConfiguration> {
         );
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean onPrePluginEnable() {
         instance = this;
@@ -78,6 +92,9 @@ public class KitsPlugin extends YggraPlugin<KitsPluginConfiguration> {
     }
 
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onPluginEnable() {
         _logger.info("Loading...");
@@ -224,6 +241,9 @@ public class KitsPlugin extends YggraPlugin<KitsPluginConfiguration> {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void onPluginDisable() {
         if (databaseCleanTask != null && !databaseCleanTask.isCancelled())
@@ -231,6 +251,9 @@ public class KitsPlugin extends YggraPlugin<KitsPluginConfiguration> {
         _logger.info("Successfully unloaded.");
     }
 
+    /**
+     * Reloads the plugin configuration and services.
+     */
     public void reload() {
         if (VersionUtils.isPaper() || VersionUtils.isFolia()) {
             onPrePluginDisable();

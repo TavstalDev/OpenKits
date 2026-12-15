@@ -8,10 +8,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * {@link IEconomyService} implementation backed by a Vault economy provider.
+ */
 public class VaultEconomyService implements IEconomyService {
     private final Economy economy;
 
-    public VaultEconomyService (KitsPlugin plugin) {
+    /**
+     * Creates a new Vault-backed economy service.
+     *
+     * @param plugin the plugin instance used for logging and lifecycle handling
+     */
+    public VaultEconomyService(KitsPlugin plugin) {
         YggraLogger logger = plugin.logger().withModule(this.getClass());
         logger.debug("Setting up economy...");
         RegisteredServiceProvider<Economy> economyProvider = Bukkit.getServer().getServicesManager().getRegistration(Economy.class);

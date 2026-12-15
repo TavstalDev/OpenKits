@@ -5,8 +5,14 @@ import com.github.TavstalDev.yggraKits.database.IKitsDatabase;
 import com.github.TavstalDev.yggraLib.api.database.QueryCondition;
 import com.github.TavstalDev.yggraLib.api.scheduler.YggraTask;
 
+/**
+ * Periodic task that removes expired kit cooldown records from the database.
+ */
 public class DatabaseCleanTask extends YggraTask {
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void run() {
         try {

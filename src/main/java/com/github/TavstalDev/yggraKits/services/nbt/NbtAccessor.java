@@ -11,7 +11,11 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * {@link INbtAccessor} implementation backed by NBT-API.
+ */
 public class NbtAccessor implements INbtAccessor {
+    /** {@inheritDoc} */
     @Override
     public @Nullable String getString(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -19,6 +23,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Integer getInteger(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -26,6 +31,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Double getDouble(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -33,6 +39,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Float getFloat(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -40,6 +47,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Long getLong(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -47,6 +55,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Byte getByte(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -54,6 +63,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Short getShort(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -61,6 +71,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable Boolean getBoolean(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -68,6 +79,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public int[] getIntegerArray(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -75,7 +87,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
-
+    /** {@inheritDoc} */
     @Override
     public long[] getLongArray(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -83,6 +95,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public byte[] getByteArray(ItemStack itemStack, String s) {
         return NBT.get(itemStack, nbt ->
@@ -90,6 +103,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public @Nullable <T> T getOrDefault(ItemStack itemStack, String s, @Nullable T t) {
         return NBT.get(itemStack, nbt ->
@@ -97,6 +111,7 @@ public class NbtAccessor implements INbtAccessor {
         );
     }
 
+    /** {@inheritDoc} */
     @Override
     public Map<String, Object> getAll(ItemStack itemStack) {
         Map<String, Object> result = new HashMap<>();
@@ -111,6 +126,7 @@ public class NbtAccessor implements INbtAccessor {
         return result;
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable String s1) {
         NBT.modify(itemStack, nbt -> {
@@ -118,6 +134,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable Integer integer) {
         NBT.modify(itemStack, nbt -> {
@@ -125,6 +142,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable Double aDouble) {
         NBT.modify(itemStack, nbt -> {
@@ -132,6 +150,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable Float aFloat) {
         NBT.modify(itemStack, nbt -> {
@@ -139,6 +158,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable Long aLong) {
         NBT.modify(itemStack, nbt -> {
@@ -146,6 +166,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable Short aShort) {
         NBT.modify(itemStack, nbt -> {
@@ -153,6 +174,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, @Nullable Boolean aBoolean) {
         NBT.modify(itemStack, nbt -> {
@@ -160,6 +182,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, int[] integers) {
         NBT.modify(itemStack, nbt -> {
@@ -167,6 +190,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, long[] longs) {
         NBT.modify(itemStack, nbt -> {
@@ -174,6 +198,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void set(ItemStack itemStack, String s, byte[] bytes) {
         NBT.modify(itemStack, nbt -> {
@@ -181,6 +206,7 @@ public class NbtAccessor implements INbtAccessor {
         });
     }
 
+    /** {@inheritDoc} */
     @Override
     public void remove(ItemStack itemStack, String key) {
         NBT.modify(itemStack, nbt -> {

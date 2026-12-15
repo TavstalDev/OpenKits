@@ -34,6 +34,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Handles the {@code /kit} (and aliases) command and its subcommands.
+ */
 public class CommandKit extends CommandBase {
     private final KitsPlugin plugin;
     private final KitsPluginConfiguration config;
@@ -46,6 +49,12 @@ public class CommandKit extends CommandBase {
     private final ICooldownService cooldownService;
     private final IScheduler scheduler;
 
+    /**
+     * Creates and registers the kit command handler.
+     *
+     * @param plugin the plugin instance
+     * @throws IllegalAccessException if command registration fails in the base class
+     */
     public CommandKit(KitsPlugin plugin) throws IllegalAccessException {
         super(plugin, "yggrakit", "yggrakits.commands.kit", new ArrayList<SubCommand>() {
             {
@@ -153,6 +162,9 @@ public class CommandKit extends CommandBase {
         this.scheduler = plugin.getService(IScheduler.class);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, String @NotNull [] args) {
         // Handle console sender
@@ -1137,6 +1149,9 @@ public class CommandKit extends CommandBase {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         try {
