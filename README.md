@@ -1,106 +1,120 @@
-# OpenKits
+# yggraKits
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/OpenKits?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/OpenKits/ghrelease.yml?branch=stable&label=build&style=plastic-square)
-![License](https://img.shields.io/github/license/TavstalDev/OpenKits?style=plastic-square)
-![Downloads](https://img.shields.io/github/downloads/TavstalDev/OpenKits/total?style=plastic-square)
-![Issues](https://img.shields.io/github/issues/TavstalDev/OpenKits?style=plastic-square)
+![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/yggraKits?style=plastic-square)
+![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraKits/ghrelease.yml?branch=stable&label=build&style=plastic-square)
+![License](https://img.shields.io/github/license/TavstalDev/yggraKits?style=plastic-square)
+![Downloads](https://img.shields.io/github/downloads/TavstalDev/yggraKits/total?style=plastic-square)
+![Issues](https://img.shields.io/github/issues/TavstalDev/yggraKits?style=plastic-square)
 
-OpenKits is a Minecraft plugin for easy kit creation, management, and distribution.
+yggraKits is a free and open-source Minecraft kit plugin for creating, managing, and distributing player kits.
 
 ## Features
 
-- Create and manage kits with custom items
-- Set cooldowns, prices, and permissions for kits
-- Localization support for multiple languages
-- Integration with Vault for economy support
-- GUI for easy kit management
-- (TO-DO) PlaceholderAPI support for custom placeholders
+- Create, edit, delete, and list kits in-game
+- Kit GUI for browsing and claiming kits (`/kit gui`)
+- Kit preview GUI (right-click a kit in the GUI)
+- Per-kit settings: enabled state, price, cooldown, permission, one-time use, icon, and contents
+- First-join kit support
+- Economy support via Vault or PlayerPoints
+- Database backends: SQLite, MySQL/MariaDB, and PostgreSQL
+- Optional Redis cache support
+- Configurable localization (default: `eng`)
+
+## Requirements
+
+- A compatible Bukkit/Spigot/Paper server (1.8+)
+- [NBTAPI](https://www.spigotmc.org/resources/nbt-api.7939/) (required)
+- An economy provider (optional, required for paid kits):
+  - Vault + a Vault-compatible economy plugin, or
+  - PlayerPoints
 
 ## Installation
 
-1. Download the latest release from the [releases page](https://github.com/TavstalDev/OpenKits/releases/latest).
+1. Download the latest release from the [releases page](https://github.com/TavstalDev/yggraKits/releases/latest).
 2. Place the downloaded `.jar` file into your server's `plugins` directory.
-3. Restart your server to generate the configuration files.
+3. Make sure `NBTAPI` is installed.
+4. (Optional) Install Vault/PlayerPoints if you want paid kits.
+5. Restart the server to generate configuration and localization files.
 
 ## Configuration
 
-OpenKits generates a default configuration file on the first run. You can find it in the `plugins/OpenKits` directory. Edit the `config.yml` file to customize the plugin settings.
+Configuration files are generated in the plugin data folder (`plugins/YggraKits`).
+
+- `config.yml` contains general, storage, and kit default settings.
+- `lang/` contains localization files (for example `eng.yml`).
+
+### Storage
+
+The plugin supports:
+
+- `sqlite` (default)
+- `mysql` / `mariadb`
+- `postgres` / `postgresql`
+
+Redis caching can also be enabled in `config.yml`.
 
 ## Commands
 
-- `/kit help` - Displays the help menu
-- `/kit version` - Displays the plugin version
-- `/kit reload` - Reloads the plugin configuration and localizations
-- `/kit list` - Lists all available kits
-- `/kit info [kit_name]` - Displays information about the specified kit
-- `/kit [kit_name]` - Gives the specified kit to the player
-- `/kit give [player] [kit_name]` - Gives the specified kit to the specified player
-- `/kit create [kit_name] [icon_material] <cooldown> <price> <permission> <is_permission_required> <onetime>` - Creates a new kit
-- `/kit delete [kit_name]` - Deletes the specified kit
-- `/kit edit [kit_name]` - Edits the specified kit
-- `/kit gui` - Opens the kit management GUI
-- `/kit setcooldown [kit_name] [cooldown]` - Sets the cooldown for the specified kit
-- `/kit setprice [kit_name] [price]` - Sets the price for the specified kit
-- `/kit setpermission [kit_name] [permission] [is_permission_required]` - Sets the permission for the specified kit
-- `/kit setonetime [kit_name] [is_onetime]` _ Sets the one-time flag for the specified kit
-- `/kit setenabled [kit_name] [is_enabled]` - Enables or disables the specified kit
-- `/kit setname [kit_name] [new_name]` - Sets the name for the specified kit
-- `/kit seticon [kit_name] [item]` - Sets the icon for the specified kit
-- `/kits <page>` - Lists all available kits
+Main command: `/kit` (aliases: `/ykit`, `/yggrakit`)
+
+- `/kit help` - Shows command help
+- `/kit version` - Shows plugin version
+- `/kit reload` - Reloads plugin configuration and localizations
+- `/kit list <page>` - Lists kits
+- `/kit info <kit_name>` - Shows information about a kit
+- `/kit <kit_name>` - Claims a kit
+- `/kit gui` - Opens the kit GUI
+- `/kit give <kit_name> <player>` - Gives a kit to a player
+- `/kit create <kit_name> <icon_material> <cooldown> <price> <permission> <is_permission_required> <one_time>` - Creates a kit from your inventory contents
+- `/kit delete <kit_name>` - Deletes a kit
+- `/kit edit <kit_name>` - Updates a kit's contents from your inventory
+- `/kit setname <kit_name> <new_name>` - Renames a kit
+- `/kit seticon <kit_name> <item>` - Sets a kit icon
+- `/kit setenabled <kit_name> <true|false>` - Enables or disables a kit
+- `/kit setprice <kit_name> <price>` - Sets a kit price
+- `/kit setcooldown <kit_name> <cooldown>` - Sets a kit cooldown (seconds)
+- `/kit setpermission <kit_name> <permission> <is_permission_required>` - Sets kit permission settings
+- `/kit setonetime <kit_name> <true|false>` - Sets whether a kit can only be claimed once
+
+List command: `/kits` (aliases: `/ykits`, `/yggrakits`)
+
+- `/kits` - Lists available kits in chat
 
 ## Permissions
 
-- `openkits.commands.kits` - Allows access to the `/kits` command
-- `openkits.commands.kit` - Allows access to the `/kit` command
-- `openkits.commands.kit.reload` - Allows reloading the plugin configuration
-- `openkits.commands.kit.list` - Allows listing all available kits
-- `openkits.commands.kit.info` - Allows showing information about a kit
-- `openkits.commands.kit.give` - Allows giving a kit to a player
-- `openkits.commands.kit.gui` - Allows opening the kit GUI
-- `openkits.commands.kit.create` - Allows creating new kits
-- `openkits.commands.kit.delete` - Allows deleting kits
-- `openkits.commands.kit.edit` - Allows editing kits
-- `openkits.commands.kit.setprice` - Allows setting the price of a kit
-- `openkits.commands.kit.setcooldown` - Allows setting the cooldown of a kit
-- `openkits.commands.kit.setpermission` - Allows setting the permission required to use a kit
-- `openkits.commands.kit.setonetime` - Allows setting whether a kit can be used only once
-- `openkits.commands.kit.setenabled` - Allows enabling or disabling a kit
-- `openkits.commands.kit.setname` - Allows setting the name of a kit
-- `openkits.commands.kit.seticon` - Allows setting the icon of a kit
-- `openkits.player` - Collection of player permissions
-    - `openkits.commands.kit`
-    - `openkits.commands.kit.help`
-    - `openkits.commands.kit.version`
-    - `openkits.commands.kit.list`
-    - `openkits.commands.kit.info`
-    - `openkits.commands.kit.get`
-    - `openkits.commands.kit.gui`
-    - `openkits.commands.kits`
-- `openkits.admin` - Collection of admin permissions
-    - `openkits.commands.kit.reload`
-    - `openkits.commands.kit.create`
-    - `openkits.commands.kit.delete`
-    - `openkits.commands.kit.edit`
-    - `openkits.commands.kit.give`
-    - `openkits.commands.kit.setname`
-    - `openkits.commands.kit.setenabled`
-    - `openkits.commands.kit.setprice`
-    - `openkits.commands.kit.setcooldown`
-    - `openkits.commands.kit.setpermission`
-    - `openkits.commands.kit.setonetime`
-    - `openkits.commands.kit.seticon`
-- `openkits.*` - Gives all permissions related to the OpenKits plugin
-    - `openkits.player`
-    - `openkits.admin`
+- `yggrakits.commands.kit` - Access to `/kit`
+- `yggrakits.commands.kits` - Access to `/kits`
+- `yggrakits.commands.kit.help` - Use `/kit help`
+- `yggrakits.commands.kit.version` - Use `/kit version`
+- `yggrakits.commands.kit.reload` - Reload the plugin
+- `yggrakits.commands.kit.list` - List kits
+- `yggrakits.commands.kit.info` - View kit info
+- `yggrakits.commands.kit.get` - Claim a kit
+- `yggrakits.commands.kit.gui` - Open the kit GUI
+- `yggrakits.commands.kit.give` - Give a kit to another player
+- `yggrakits.commands.kit.create` - Create kits
+- `yggrakits.commands.kit.delete` - Delete kits
+- `yggrakits.commands.kit.edit` - Edit kit contents
+- `yggrakits.commands.kit.setname` - Rename kits
+- `yggrakits.commands.kit.seticon` - Change kit icons
+- `yggrakits.commands.kit.setenabled` - Enable/disable kits
+- `yggrakits.commands.kit.setprice` - Set kit prices
+- `yggrakits.commands.kit.setcooldown` - Set kit cooldowns
+- `yggrakits.commands.kit.setpermission` - Set kit permissions
+- `yggrakits.commands.kit.setonetime` - Set one-time kit usage
+
+Permission bundles (as defined in `plugin.yml`):
+
+- `yggrakits.player` - Player-focused kit permissions
+- `yggrakits.admin` - Administrative kit management permissions
+- `yggrakits.*` - All yggraKits permissions
 
 ## Localization
 
-OpenKits supports multiple languages. You can add or edit translations in the `plugins/OpenKits/lang` directory. The plugin will automatically load the appropriate language file based on the server's locale settings.
+yggraKits supports localization through YAML files in `plugins/YggraKits/lang/`.
 
-## Economy Integration
-
-OpenKits integrates with Vault to provide economy support. Ensure that you have a compatible economy plugin installed and configured on your server.
+- Set the default locale in `config.yml` (`general.locale`)
+- Optionally use player locale (`general.use-player-locale`)
 
 ## Screenshots
 
@@ -110,15 +124,11 @@ OpenKits integrates with Vault to provide economy support. Ensure that you have 
 
 ## Development
 
-To contribute to the development of OpenKits, follow these steps:
-
-1. Fork the repository on GitHub.
-2. Clone your forked repository to your local machine.
-3. Create a new branch for your feature or bugfix.
-4. Make your changes and commit them to your branch.
-5. Push your changes to your forked repository.
-6. Create a pull request to the main repository.
+1. Fork the repository.
+2. Create a feature/bugfix branch.
+3. Make and test your changes.
+4. Open a pull request.
 
 ## License
 
-OpenKits is licensed under the GNU License. See the `LICENSE` file for more information.
+This project is licensed under the GNU GPL license. See [LICENSE](LICENSE) for details.
