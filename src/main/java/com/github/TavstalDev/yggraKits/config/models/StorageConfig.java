@@ -44,17 +44,54 @@ public class StorageConfig {
      */
     public StorageConfig(YggraConfig parent) {
         type = parent.resolveGet("storage.db.type", "sqlite");
+        parent.resolveComments("storage.db.type",
+                "The database type to use.",
+                "Supported values: sqlite, mysql, mariadb, postgres.");
+
         context = parent.resolveGet("storage.db.context", "survival");
+        parent.resolveComments("storage.db.context",
+                "Context identifier used to scope kit cooldowns and first-join tracking.");
+
         host = parent.resolveGet("storage.db.host", "localhost");
+        parent.resolveComments("storage.db.host",
+                "Database server host. Ignored when using SQLite.");
+
         port = parent.resolveGet("storage.db.port", 3306);
+        parent.resolveComments("storage.db.port",
+                "Database server port. Ignored when using SQLite.");
+
         database = parent.resolveGet("storage.db.database", "minecraft");
+        parent.resolveComments("storage.db.database",
+                "Database name or schema. Ignored when using SQLite.");
+
         username = parent.resolveGet("storage.db.username", "root");
+        parent.resolveComments("storage.db.username",
+                "Database username. Ignored when using SQLite.");
+
         password = parent.resolveGet("storage.db.password", "ascent");
+        parent.resolveComments("storage.db.password",
+                "Database password. Ignored when using SQLite.");
+
         tablePrefix = parent.resolveGet("storage.db.table-prefix", "yggraKits_");
+        parent.resolveComments("storage.db.table-prefix",
+                "Prefix applied to database table names.");
+
         autoClean = parent.resolveGet("storage.db.auto-clean-interval", 3600);
+        parent.resolveComments("storage.db.auto-clean-interval",
+                "Interval in seconds between automatic database cleanup tasks.");
+
         pool = parent.resolveGet("storage.db.pool-settings.maximum-pool-size", 10);
+        parent.resolveComments("storage.db.pool-settings.maximum-pool-size",
+                "Maximum number of connections in the database connection pool.");
+
         maxLifeTime = parent.resolveGet("storage.db.pool-settings.maximum-lifetime", 1800000);
+        parent.resolveComments("storage.db.pool-settings.maximum-lifetime",
+                "Maximum lifetime of a pooled connection in milliseconds.");
+
         connectionTimeout = parent.resolveGet("storage.db.pool-settings.connection-timeout", 5000);
+        parent.resolveComments("storage.db.pool-settings.connection-timeout",
+                "Connection timeout in milliseconds.");
+
         redis = new RedisConfig(parent);
     }
 

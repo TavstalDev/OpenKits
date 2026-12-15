@@ -28,7 +28,7 @@ public class GeneralConfig {
         locale = parent.resolveGet("general.locale", "eng");
         parent.resolveComments("general.locale",
                 "The default locale to use. If 'use-player-locale' is true, this will be used as a fallback.",
-                "Default locales: eng");
+                "Default locales: eng, hun");
 
         usePlayerLocale = parent.resolveGet("general.use-player-locale", true);
         parent.resolveComments("general.use-player-locale",
