@@ -1,10 +1,12 @@
 # yggraKits
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/yggraKits?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraKits/release.yml?branch=stable&label=build&style=plastic-square)
-![License](https://img.shields.io/github/license/TavstalDev/yggraKits?style=plastic-square)
+![Workflow](https://img.shields.io/github/actions/workflow/status/TavstalDev/yggraKits/release.yml?branch=stable&label=build&style=plastic-square)
+![CodeFactor](https://www.codefactor.io/repository/github/TavstalDev/yggraKits/badge)
+![Release](https://img.shields.io/github/v/release/TavstalDev/yggraKits?style=plastic-square)
 ![Downloads](https://img.shields.io/github/downloads/TavstalDev/yggraKits/total?style=plastic-square)
 ![Issues](https://img.shields.io/github/issues/TavstalDev/yggraKits?style=plastic-square)
+![Code Size](https://img.shields.io/github/languages/code-size/TavstalDev/yggraKits)
+![License](https://img.shields.io/github/license/TavstalDev/yggraKits)
 
 yggraKits is a free and open-source Minecraft kit plugin for creating, managing, and distributing player kits.
 
